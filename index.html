@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelas Rad · Latihan Mingguan</title>
+<meta name="claude:search" content="Halaman latihan soal mingguan bahasa Jepang untuk kelas. Murid mengisi nama, mengerjakan soal pilihan ganda, lalu mendapat kode hasil untuk dikirim ke guru; keluar halaman selama ujian dicatat. Guru menempel kode-kode itu untuk melihat nilai semua murid dalam satu tabel. Mirip lembar ujian kertas atau Google Form kuis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm classroom, clear and fair
+   IDEA a printed answer sheet (解答用紙): numbered bubbles, a name box at the top, a red teacher's mark at the end
+   PICTURE the question card itself, big, with the bubble strip of all numbers under it
+   COLOUR+TYPE white paper, indigo #2b3a8c, vermilion #d9372b for marks; Zen Kaku Gothic New
+   LAYOUT one calm column for students; a wide results table for the teacher */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10121c);--ink:light-dark(#15161c,#eceef6);--soft:light-dark(#5b5e6e,#a7abc0);--ind:light-dark(#2b3a8c,#9aa7f5);--tint:light-dark(#eef0fa,#1a1e33);--line:light-dark(#d6d9ea,#2c3150);--red:light-dark(#d9372b,#ff6b5e);--ok:light-dark(#1f8a4c,#6fd69a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}.wide{max-width:1180px}
+header{background:#2b3a8c;color:#fff}
+h1{font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:24px;font-weight:900;margin:0 0 6px}
+h3{margin:0 0 4px;font-size:19px}
+.sub{margin:8px 0 0;opacity:.92}
+.note{color:var(--soft);font-size:14px}
+.panel{border:1.5px solid var(--line);border-radius:12px;padding:18px;margin-top:14px}
+label.f{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=password],textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;font-size:14px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+.btn{font:inherit;font-weight:700;padding:10px 18px;border-radius:8px;border:1.5px solid var(--ind);background:var(--ind);color:var(--bg);cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:transparent;color:var(--ind)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.sets{display:grid;gap:10px;margin-top:8px}
+.set{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
+.set:has(input:checked){border-color:var(--ind);background:var(--tint)}
+.set input{width:20px;height:20px;margin-top:4px;accent-color:#2b3a8c}
+.rule{background:var(--tint);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
+.rule b{color:var(--red)}
+a{color:var(--ind)}
+footer{padding:24px max(5vw,16px);text-align:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap" id="hw">
+ <h1 id="htitle">Latihan Mingguan</h1>
+ <p class="sub" id="hsub">Isi nama, kerjakan soal, lalu kirim kode hasilnya ke guru.</p>
+</div></header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.warn{color:var(--red);font-weight:700}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.q .no{font-size:13px;color:var(--soft)}
+.q .qt{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.5;margin:6px 0 16px}
+.ops{display:grid;gap:8px}
+.op{font:inherit;font-size:19px;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 14px;min-height:52px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.op .bub{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--soft)}
+.op.on{border-color:var(--ind);background:var(--tint)}
+.op.on .bub{background:var(--ind);border-color:var(--ind);color:var(--bg)}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.strip button{font:inherit;font-size:14px;font-weight:700;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--soft);cursor:pointer}
+.strip button.done{border-color:var(--ind);color:var(--ind)}
+.strip button.cur{background:var(--ind);border-color:var(--ind);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--red);color:#fff;font-weight:700;padding:12px 18px;border-radius:10px;max-width:92vw;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.dlg{position:fixed;inset:0;z-index:40;background:rgba(10,12,24,.55);display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dlg .panel{background:var(--bg);max-width:440px;width:100%;margin:0}
+.score{font-size:clamp(52px,10vw,84px);font-weight:900;line-height:1;color:var(--red)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;background:var(--tint);border-radius:8px;padding:12px;margin-top:10px;user-select:all}
+</style>
+<main id="app"></main>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true"><div class="panel"><h3 id="dlgT"></h3><p id="dlgP"></p><div class="row" style="justify-content:flex-end"><button class="btn alt" id="dlgNo">Batal</button><button class="btn" id="dlgYes">Ya</button></div></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<footer><a href="#guru" id="toGuru" class="note">Masuk sebagai guru</a></footer>
+
+<style>
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--line);margin-top:8px}
+.tabs button{font:inherit;font-weight:700;padding:10px 14px;min-height:44px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ind);border-bottom-color:var(--ind)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:12px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--soft);font-weight:700}
+td.num{text-align:right}
+tr.click{cursor:pointer}tr.click:hover{background:var(--tint)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.pill.bad{background:light-dark(#fdeceb,#3a1614);color:var(--red)}
+.pill.good{background:light-dark(#e6f6ec,#123222);color:var(--ok)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kv div{background:var(--tint);border-radius:10px;padding:10px 12px}.kv b{display:block;font-size:24px;font-weight:900}
+.ans{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ans .y{color:var(--ok);font-weight:700}.ans .x{color:var(--red);font-weight:700}
+.ed{border:1.5px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.ed .opt{display:flex;gap:8px;align-items:center;margin-top:6px}.ed .opt input[type=radio]{width:20px;height:20px;accent-color:#2b3a8c}
+</style>
+<script>
+{
+const SETS=[{"id":"n4-m1","title":"Latihan Minggu 1 · N4","desc":"Kosakata kehidupan sehari-hari dan partikel dasar. 20 soal pilihan ganda.","sample":true,"q":[{"t":"Cara baca: 予定","o":["よてい","ようてい","よでい","よってい"],"k":"26icjv6bhq8"},{"t":"Cara baca: 準備","o":["じゅうんび","じゅんび","しゅんび","じゅんぴ"],"k":"fu5s4t8f1e"},{"t":"Cara baca: 習慣","o":["しゅかん","しゅうがん","しゅうかん","じゅうかん"],"k":"23jbbc7m12n"},{"t":"Cara baca: 生活","o":["せいかく","せいがつ","せかつ","せいかつ"],"k":"10789y3qf5m"},{"t":"Cara baca: 留守","o":["るす","りゅうす","るうす","るず"],"k":"sj0v9rmxq1"},{"t":"Arti 片付ける","o":["membuang","merapikan","mengumpulkan","melanjutkan"],"k":"i9rhkjxu0l"},{"t":"Arti 届く","o":["terlambat","terbiasa","sampai (kiriman)","keburu"],"k":"rycq4bfhy8"},{"t":"Bahasa Jepang untuk \"terbiasa\"","o":["続ける","遅れる","集める","慣れる"],"k":"cuv8i1k5nl"},{"t":"Arti 忘れ物","o":["barang ketinggalan","hadiah","barang bekas","oleh-oleh"],"k":"80bi1a8jym"},{"t":"Arti 用事","o":["rencana","urusan, keperluan","persiapan","kebiasaan"],"k":"2d0sexmkkt9"},{"t":"急げば（　）よ。","o":["遅れます","慣れます","間に合います","捨てます"],"k":"2gdccp7py18"},{"t":"ゴミをここに（　）ないでください。","o":["集め","届け","続け","捨て"],"k":"22i7ju8t7ou"},{"t":"寝坊して学校に（　）。","o":["遅れた","間に合った","片付けた","届いた"],"k":"1ezh3z8bd6b"},{"t":"日本語の勉強を（　）たいです。","o":["捨て","続け","遅れ","届け"],"k":"1zh2a4ujvt7"},{"t":"旅行の（　）をしています。","o":["留守","生活","準備","忘れ物"],"k":"jc75fi6nvy"},{"t":"毎朝6時（　）起きます。","o":["で","を","から","に"],"k":"1k40okams5i"},{"t":"図書館（　）勉強します。","o":["で","に","を","へ"],"k":"20viro369pd"},{"t":"授業は9時（　）3時までです。","o":["まで","から","に","で"],"k":"28burnl9745"},{"t":"昨日は10時間（　）寝ました。","o":["を","が","も","で"],"k":"25eoxfufyc"},{"t":"一緒に昼ご飯を食べ（　）。","o":["ましたか","ないで","たいです","ませんか"],"k":"1wg6dyol7d"}]}];
+const SALT='kR4d-7q2x9',PINH='28e33uc5bl3',API='';
+const cy=(s,seed=0)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const isRight=(set,i,a)=>a>=0&&cy(set.id+'|'+i+'|'+a+'|'+SALT)===set.q[i].k;
+const scoreOf=(set,ans)=>ans.reduce((n,a,i)=>n+(isRight(set,i,a)?1:0),0);
+const fmtDur=s=>{s=Math.round(s);return s<60?s+' dtk':Math.floor(s/60)+' mnt '+(s%60)+' dtk'};
+const fmtTime=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+function toast(msg,ms=4000){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,ms)}
+function ask(title,text,yes,fn){$('dlgT').textContent=title;$('dlgP').textContent=text;$('dlgYes').textContent=yes;$('dlg').hidden=false;$('dlgYes').focus();$('dlgYes').onclick=()=>{$('dlg').hidden=true;fn()};$('dlgNo').onclick=()=>{$('dlg').hidden=true}}
+// seeded shuffle so each student sees a different option order
+const seeded=(arr,seed)=>{let s=parseInt(cy(seed).slice(0,8),36)||1;const a=arr.slice();for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)%2147483648;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ================= MURID ================= */
+let E=null; // current exam state
+const ekey=()=>'kr_exam';
+function saveE(){if(E)ls.set(ekey(),E)}
+function studentHome(){
+ $('htitle').textContent='Latihan Mingguan';$('hsub').textContent='Isi nama, kerjakan soal, lalu kirim kode hasilnya ke guru.';
+ const last=ls.get('kr_name',{n:'',k:''});
+ $('app').innerHTML=`<section class="band"><div class="wrap">
+ <h2>Mulai latihan</h2>
+ <label class="f" for="nm">Nama lengkap</label><input type="text" id="nm" autocomplete="name" maxlength="60" value="${esc(last.n)}">
+ <label class="f" for="kl">Kelas (boleh kosong)</label><input type="text" id="kl" maxlength="40" value="${esc(last.k)}">
+ <label class="f">Pilih latihan</label><div class="sets">${SETS.map((s,i)=>`<label class="set"><input type="radio" name="set" value="${i}"${i===SETS.length-1?' checked':''}><span><b>${esc(s.title)}</b><br><span class="note">${esc(s.desc)} ${s.q.length} soal.</span></span></label>`).join('')}</div>
+ <div class="rule">Selama mengerjakan, <b>jangan pindah tab, membuka aplikasi lain, atau menutup halaman ini</b>. Setiap kali kamu keluar dari halaman, waktunya dicatat dan dikirim ke guru bersama jawabanmu.</div>
+ <div class="row"><button class="btn" id="go">Mulai mengerjakan</button><span class="note" id="err"></span></div>
+ </div></section>`;
+ $('go').onclick=()=>{const n=$('nm').value.trim().replace(/\s+/g,' '),k=$('kl').value.trim(),si=+(document.querySelector('[name=set]:checked')||{}).value;
+  if(n.length<2){$('err').textContent='Tulis namamu dulu.';$('nm').focus();return}
+  if(!SETS[si]){$('err').textContent='Pilih latihannya.';return}
+  ls.set('kr_name',{n,k});const s=SETS[si];
+  const done=ls.get('kr_done_'+s.id+'_'+cy(n.toLowerCase()),null);
+  if(done){E=done;result();return}
+  E={v:1,s:s.id,n,k,a:s.q.map(()=>-1),st:Date.now(),en:0,lv:[],rl:0,cur:0,out:null};saveE();exam()};
+}
+function setOf(id){return SETS.find(s=>s.id===id)}
+function exam(){
+ const s=setOf(E.s);if(!s){ls.del(ekey());E=null;studentHome();return}
+ $('htitle').textContent=s.title;$('hsub').textContent=E.n+(E.k?' · '+E.k:'');
+ const i=E.cur,q=s.q[i],order=seeded(q.o.map((_,j)=>j),E.n+'|'+s.id+'|'+i);
+ const lc=E.lv.length,ld=E.lv.reduce((t,x)=>t+x[1],0),answered=E.a.filter(a=>a>=0).length;
+ $('app').innerHTML=`<div class="bar"><div class="wrap"><span><b>${answered}</b> / ${s.q.length} dijawab</span><span class="${lc?'warn':'note'}">Keluar halaman: ${lc}×${lc?' ('+fmtDur(ld)+')':''}</span></div></div>
+ <section class="band" style="padding-top:8px"><div class="wrap">
+ <div class="q"><div class="no">Soal ${i+1} dari ${s.q.length}</div><div class="qt" lang="ja">${esc(q.t)}</div>
+ <div class="ops" role="radiogroup">${order.map((j,n)=>`<button class="op${E.a[i]===j?' on':''}" data-j="${j}" role="radio" aria-checked="${E.a[i]===j}" lang="ja"><span class="bub">${'ABCD'[n]}</span><span>${esc(q.o[j])}</span></button>`).join('')}</div></div>
+ <div class="row" style="justify-content:space-between"><button class="btn alt" id="pv"${i===0?' disabled':''}>‹ Sebelumnya</button>${i<s.q.length-1?'<button class="btn" id="nx">Berikutnya ›</button>':'<button class="btn red" id="fin">Selesai & kirim</button>'}</div>
+ <div class="strip">${s.q.map((_,n)=>`<button data-n="${n}" class="${n===i?'cur':E.a[n]>=0?'done':''}" aria-label="Soal ${n+1}">${n+1}</button>`).join('')}</div>
+ ${i<s.q.length-1?'<div class="row"><button class="btn red" id="fin">Selesai & kirim</button></div>':''}
+ </div></section>`;
+ document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{E.a[i]=+b.dataset.j;saveE();exam()});
+ document.querySelectorAll('.strip button').forEach(b=>b.onclick=()=>{E.cur=+b.dataset.n;saveE();exam()});
+ $('pv').onclick=()=>{E.cur--;saveE();exam()};const nx=$('nx');if(nx)nx.onclick=()=>{E.cur++;saveE();exam()};
+ $('fin').onclick=()=>{const left=E.a.filter(a=>a<0).length;ask('Kirim jawaban?',left?`Masih ada ${left} soal yang belum dijawab. Setelah dikirim, jawaban tidak bisa diubah.`:'Setelah dikirim, jawaban tidak bisa diubah.','Ya, kirim',finish)};
+}
+function finish(){
+ if(E.out){E.lv.push([E.out,Math.max(0,(Date.now()-E.out)/1000)]);E.out=null}
+ E.en=Date.now();const s=setOf(E.s);
+ const p={v:1,s:E.s,n:E.n,k:E.k,a:E.a,st:E.st,en:E.en,lv:E.lv.map(x=>[x[0],Math.round(x[1])]),rl:E.rl};
+ const j=JSON.stringify(p);E.code='BD.'+b64e(j)+'.'+cy(j+SALT);
+ E.sent=false;E.dk='kr_done_'+s.id+'_'+cy(E.n.toLowerCase());ls.set(E.dk,E);ls.del(ekey());result();sendE(E);
+}
+function sendE(x){
+ if(!API||!x||x.sent||!x.code)return Promise.resolve(false);
+ return fetch(API,{method:'POST',body:JSON.stringify({code:x.code,n:x.n,k:x.k,s:x.s,lc:x.lv.length})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;x.sent=true;ls.set(x.dk,x);if(E===x)sendStatus();return true}).catch(()=>{if(E===x)sendStatus(true);setTimeout(()=>sendE(x),15000);return false});
+}
+function resendAll(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('kr_done_')){const x=ls.get(k,null);if(x&&x.code&&!x.sent){x.dk=k;sendE(x)}}}}catch(e){}}
+function sendStatus(fail){const el=$('sendSt');if(!el)return;
+ if(E.sent){el.innerHTML='<b style="color:var(--ok)">✓ Jawabanmu sudah terkirim ke guru.</b> Kamu boleh menutup halaman ini.';const d=$('bk');if(d)d.open=false}
+ else el.innerHTML=fail?'<b style="color:var(--red)">Belum terkirim (cek internet).</b> Halaman akan mencoba lagi otomatis. Jangan hapus data browser. Kalau tetap gagal, kirim kode cadangan di bawah ke guru.':'Mengirim jawaban ke guru…';
+ const d=$('bk');if(d&&fail)d.open=true}
+function result(){
+ const s=setOf(E.s),n=s?s.q.length:E.a.length,ans=E.a.filter(a=>a>=0).length,lc=E.lv.length;
+ $('htitle').textContent='Selesai!';$('hsub').textContent=E.n+' · '+(s?s.title:'');
+ const msg='Hasil latihan '+(s?s.title:'')+' – '+E.n+'\n'+E.code;
+ $('app').innerHTML=`<section class="band"><div class="wrap">
+ <div class="panel" style="text-align:center"><div class="score" style="color:var(--ind)">✓</div><p style="font-size:20px;font-weight:700;margin:8px 0 0">Jawabanmu sudah tersimpan</p><p class="note">${ans} dari ${n} soal dijawab · keluar halaman ${lc}×. Nilai akan diumumkan oleh guru.</p></div>
+ ${API?`<p id="sendSt" class="rule" style="font-size:16px"></p><details id="bk"><summary class="note" style="cursor:pointer;min-height:44px;display:flex;align-items:center">Kode cadangan (hanya kalau pengiriman gagal)</summary>`:`<h2 style="margin-top:22px">Kirim kode ini ke guru</h2><p class="note" style="margin:0">Salin seluruh kode di bawah, lalu kirim lewat WhatsApp atau LINE.</p>`}
+ <div class="code" id="code">${esc(E.code)}</div>
+ <div class="row"><button class="btn${API?' alt':''}" id="cp">Salin kode</button><a class="btn alt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Kirim via WhatsApp</a><a class="btn alt" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">Kirim via LINE</a></div>
+ ${API?'</details>':''}
+ <div class="row"><button class="btn alt" id="other">Kerjakan latihan lain</button></div>
+ </div></section>`;
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(E.code);toast('Kode tersalin. Tempel di chat ke guru.')}catch(e){const r=document.createRange();r.selectNodeContents($('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('Kode sudah diblok. Tekan salin di HP-mu.')}};
+ $('other').onclick=()=>{E=null;studentHome()};if(API){sendStatus();if(!E.sent)sendE(E)}
+}
+// leave tracking
+function goneOut(){if(!E||E.en||E.out||$('guruView'))return;E.out=Date.now();saveE()}
+function cameBack(){if(!E||E.en||!E.out)return;const d=(Date.now()-E.out)/1000;E.lv.push([E.out,d]);E.out=null;saveE();if(document.querySelector('.q'))exam();toast(`Kamu keluar dari halaman selama ${fmtDur(d)}. Ini tercatat dan dilaporkan ke guru.`,5000)}
+document.addEventListener('visibilitychange',()=>document.hidden?goneOut():cameBack());
+addEventListener('blur',goneOut);addEventListener('focus',cameBack);
+addEventListener('pagehide',goneOut);
+
+/* ================= GURU ================= */
+let PINMEM=null;const ssg={get(){try{return sessionStorage.getItem('kr_g')||PINMEM}catch(e){return PINMEM}},set(v){PINMEM=v;try{sessionStorage.setItem('kr_g',v)}catch(e){}}};
+let gTab='h',det=null;
+const R=()=>{const loc=ls.get('kr_results',[]),have=new Set(loc.map(p=>p.code));return SRV.list.filter(p=>!have.has(p.code)).concat(loc).sort((x,y)=>y.en-x.en)};
+const SRV={list:[],st:'',sheet:'',busy:false};
+function loadSrv(){if(!API||SRV.busy)return;SRV.busy=true;SRV.st='Memuat hasil terbaru…';if(gTab==='h'&&det===null)gHasil();
+ fetch(API+'?pin='+encodeURIComponent(ssg.get()||'')+'&t='+Date.now()).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.err==='pin'?'PIN tidak cocok dengan PIN di Apps Script.':'Gagal memuat.');SRV.list=j.codes.map(parseCode).filter(Boolean);SRV.sheet=j.sheet||'';SRV.st='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' · '+SRV.list.length+' hasil masuk otomatis'})
+ .catch(e=>{SRV.st=(e&&e.message)||'Gagal memuat (cek internet).'}).finally(()=>{SRV.busy=false;if(gTab==='h'&&det===null&&$('gb'))gHasil()})}
+function parseCode(c){
+ const m=c.match(/^BD\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/);if(!m)return null;
+ let j;try{j=b64d(m[1])}catch(e){return null}let p;try{p=JSON.parse(j)}catch(e){return null}
+ if(!p||typeof p.n!=='string'||!Array.isArray(p.a))return null;
+ p.ok=cy(j+SALT)===m[2];p.code=c;return p}
+function guruGate(){
+ $('htitle').textContent='Halaman guru';$('hsub').textContent='Masukkan PIN untuk melihat hasil dan kunci jawaban.';
+ $('app').innerHTML=`<section class="band"><div class="wrap"><label class="f" for="pin">PIN guru</label><input type="password" id="pin" inputmode="numeric" autocomplete="off"><div class="row"><button class="btn" id="pinGo">Masuk</button><a href="#" class="btn alt" id="back">Kembali ke halaman murid</a><span class="note" id="err"></span></div></div></section>`;
+ const go=()=>{if(cy($('pin').value.trim()+SALT)===PINH){ssg.set($('pin').value.trim());guru()}else{$('err').textContent='PIN salah.'}};
+ $('pinGo').onclick=go;$('pin').onkeydown=e=>{if(e.key==='Enter')go()};$('pin').focus();
+}
+function guru(){
+ $('htitle').textContent='Halaman guru';$('hsub').textContent=API?'Hasil murid masuk otomatis setelah mereka menekan "Selesai & kirim".':'Tempel kode hasil dari murid untuk melihat nilai dan catatan keluar halaman.';
+ $('app').innerHTML=`<section class="band" id="guruView"><div class="wrap wide"><div class="tabs" role="tablist"><button data-t="h">Hasil murid</button><button data-t="s">Kunci soal</button><button data-t="b">Buat soal baru</button></div><div id="gb"></div></div></section>`;
+ document.querySelectorAll('.tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===gTab);b.onclick=()=>{gTab=b.dataset.t;det=null;guru()}});
+ ({h:gHasil,s:gSoal,b:gBuat})[gTab]();if(gTab==='h'&&!SRV.list.length&&!SRV.busy&&!SRV.tried){SRV.tried=1;loadSrv()}
+}
+function rowsFor(list){return list.map(p=>{const s=setOf(p.s),n=s?s.q.length:p.a.length,sc=s?scoreOf(s,p.a):null,ld=p.lv.reduce((t,x)=>t+x[1],0);return{p,s,n,sc,lc:p.lv.length,ld,dur:(p.en-p.st)/1000}})}
+function gHasil(){
+ const all=R(),f=ls.get('kr_filter','');const list=all.filter(p=>!f||p.s===f);const rows=rowsFor(list);
+ if(det!==null&&list[det])return gDetail(rowsFor([list[det]])[0]);
+ const avg=rows.filter(r=>r.sc!==null).reduce((t,r,_,a)=>t+r.sc/r.n*100/a.length,0);
+ $('gb').innerHTML=`${API?`<div class="row" style="justify-content:space-between"><span class="note">${esc(SRV.st)}</span><span class="row" style="margin:0"><button class="btn" id="reload">Muat ulang hasil</button>${SRV.sheet.startsWith('https://')?`<a class="btn alt" href="${esc(SRV.sheet)}" target="_blank" rel="noopener">Buka Google Sheet</a>`:''}</span></div>`:''}
+ ${API?'<details style="margin-top:10px"><summary class="note" style="cursor:pointer">Tambah hasil manual dari kode cadangan</summary>':''}<label class="f" for="paste">Tempel kode hasil (boleh banyak sekaligus)</label><textarea id="paste" placeholder="BD.xxxxx.yyyy"></textarea>
+ <div class="row"><button class="btn${API?' alt':''}" id="add">Tambahkan</button><span class="note" id="msg"></span></div>${API?'</details>':''}
+ <div class="row"><label class="note" for="flt">Latihan:</label><select id="flt" style="font:inherit;padding:8px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"><option value="">Semua</option>${SETS.map(s=>`<option value="${esc(s.id)}"${f===s.id?' selected':''}>${esc(s.title)}</option>`).join('')}</select></div>
+ <div class="kv"><div><b>${rows.length}</b>murid</div><div><b>${rows.length?Math.round(avg):'–'}</b>rata-rata nilai</div><div><b>${rows.filter(r=>r.lc>0).length}</b>pernah keluar halaman</div><div><b>${rows.filter(r=>!r.p.ok).length}</b>kode tidak asli</div></div>
+ ${rows.length?`<div class="scroll"><table><thead><tr><th>Nama</th><th>Kelas</th><th>Latihan</th><th class="num">Nilai</th><th class="num">Benar</th><th>Keluar halaman</th><th class="num">Lama mengerjakan</th><th>Selesai</th><th>Kode</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="click" data-i="${i}" tabindex="0"><td><b>${esc(r.p.n)}</b></td><td>${esc(r.p.k||'')}</td><td>${esc(r.s?r.s.title:r.p.s)}</td><td class="num"><b>${r.sc===null?'–':Math.round(r.sc/r.n*100)}</b></td><td class="num">${r.sc===null?'–':r.sc+'/'+r.n}</td><td>${r.lc?`<span class="pill bad">${r.lc}× · ${fmtDur(r.ld)}</span>`:'<span class="pill good">tidak pernah</span>'}</td><td class="num">${fmtDur(r.dur)}</td><td>${fmtTime(r.p.en)}</td><td>${r.p.ok?'<span class="pill good">asli</span>':'<span class="pill bad">diubah</span>'}</td></tr>`).join('')}</tbody></table></div>
+ <div class="row"><button class="btn alt" id="tsv">Salin tabel (untuk Excel/Sheets)</button><button class="btn alt" id="clr">${API?'Hapus hasil manual':'Hapus semua hasil'}</button></div>`:`<p class="note" style="margin-top:14px">${API?'Belum ada hasil yang masuk. Hasil muncul di sini setelah murid menekan "Selesai & kirim".':'Belum ada hasil. Minta murid mengirim kode hasilnya, lalu tempel di atas.'}</p>`}
+ ${API?'':'<p class="note">Hasil yang kamu tempel hanya tersimpan di browser ini. Simpan juga kode dari murid di chat, atau salin tabelnya ke Excel/Sheets.</p>'}`;
+ $('flt').onchange=e=>{ls.set('kr_filter',e.target.value);gHasil()};const rl=$('reload');if(rl)rl.onclick=loadSrv;
+ $('add').onclick=()=>{const txt=$('paste').value,codes=txt.match(/BD\.[A-Za-z0-9_-]+\.[a-z0-9]+/g)||[];const cur=ls.get('kr_results',[]),have=new Set(R().map(p=>p.code));let a=0,bad=0,dup=0;
+  for(const c of codes){if(have.has(c)){dup++;continue}const p=parseCode(c);if(!p){bad++;continue}cur.push(p);have.add(c);a++}
+  cur.sort((x,y)=>y.en-x.en);ls.set('kr_results',cur);gHasil();$('msg').textContent=`${a} hasil ditambahkan`+(dup?`, ${dup} sudah ada`:'')+(bad?`, ${bad} kode rusak`:'')+(codes.length?'':'. Tidak ada kode yang terbaca.')};
+ document.querySelectorAll('tr.click').forEach(tr=>{const o=()=>{det=all.indexOf(list[+tr.dataset.i]);ls.set('kr_filter','');gHasil()};tr.onclick=o;tr.onkeydown=e=>{if(e.key==='Enter')o()}});
+ const t=$('tsv');if(t)t.onclick=async()=>{const h=['Nama','Kelas','Latihan','Nilai','Benar','Total','Keluar halaman (kali)','Keluar halaman (detik)','Lama (menit)','Selesai','Kode asli'];const L=[h.join('\t')].concat(rows.map(r=>[r.p.n,r.p.k||'',r.s?r.s.title:r.p.s,r.sc===null?'':Math.round(r.sc/r.n*100),r.sc??'',r.n,r.lc,Math.round(r.ld),(r.dur/60).toFixed(1),fmtTime(r.p.en),r.p.ok?'ya':'TIDAK'].join('\t')));try{await navigator.clipboard.writeText(L.join('\n'));toast('Tabel tersalin. Tempel di Excel atau Google Sheets.')}catch(e){toast('Gagal menyalin. Coba lagi.')}};
+ const c=$('clr');if(c)c.onclick=()=>ask('Hapus semua hasil?',API?'Hasil yang ditempel manual akan dihapus dari browser ini. Hasil otomatis tetap ada (hapus barisnya di Google Sheet kalau perlu).':'Semua hasil yang sudah ditempel di browser ini akan dihapus. Kode di chat murid tetap ada, jadi bisa ditempel ulang.','Hapus',()=>{ls.set('kr_results',[]);gHasil()});
+}
+function gDetail(r){
+ const s=r.s,p=r.p;
+ $('gb').innerHTML=`<div class="row"><button class="btn alt" id="bk">‹ Semua hasil</button></div>
+ <h2 style="margin-top:14px">${esc(p.n)} <span class="note">${esc(p.k||'')}</span></h2>
+ <div class="kv"><div><b>${r.sc===null?'–':r.sc+' / '+r.n}</b>benar</div><div><b>${r.lc}×</b>keluar halaman</div><div><b>${fmtDur(r.ld)}</b>total di luar halaman</div><div><b>${fmtDur(r.dur)}</b>lama mengerjakan</div></div>
+ ${p.ok?'':'<p class="pill bad" style="margin-top:12px">Kode ini tidak cocok dengan tanda pengamannya: kemungkinan sudah diubah.</p>'}
+ ${r.lc?`<h3 style="margin-top:18px">Catatan keluar halaman</h3>${p.lv.map((x,i)=>`<div class="ans"><span>${i+1}.</span><span>${fmtTime(x[0])} · selama <b>${fmtDur(x[1])}</b></span></div>`).join('')}`:''}
+ ${p.rl?`<p class="note">Halaman dimuat ulang ${p.rl}× selama mengerjakan.</p>`:''}
+ <h3 style="margin-top:18px">Jawaban</h3>${s?s.q.map((q,i)=>{const a=p.a[i],ok=isRight(s,i,a),ci=q.o.findIndex((_,j)=>isRight(s,i,j));return `<div class="ans"><span>${i+1}.</span><span><span lang="ja">${esc(q.t)}</span><br>${a<0?'<span class="x">tidak dijawab</span>':`<span class="${ok?'y':'x'}" lang="ja">${ok?'✓':'✗'} ${esc(q.o[a])}</span>`}${ok?'':` <span class="note">· benar: <span lang="ja">${esc(q.o[ci])}</span></span>`}</span></div>`}).join(''):'<p class="note">Soal latihan ini sudah tidak ada di halaman.</p>'}`;
+ $('bk').onclick=()=>{det=null;gHasil()};
+}
+function gSoal(){
+ $('gb').innerHTML=`<p class="note" style="margin-top:14px">Murid membuka link yang sama dengan halaman ini, lalu memilih latihan. Urutan pilihan jawaban diacak berbeda untuk setiap murid.</p>`+SETS.map(s=>`<div class="panel"><h3>${esc(s.title)}${s.sample?' <span class="note">(contoh)</span>':''}</h3><p class="note" style="margin:0">${esc(s.desc)}</p>${s.q.map((q,i)=>{const ci=q.o.findIndex((_,j)=>isRight(s,i,j));return `<div class="ans"><span>${i+1}.</span><span><span lang="ja">${esc(q.t)}</span><br><span class="note" lang="ja">${q.o.map((o,j)=>j===ci?`<b style="color:var(--ok)">${esc(o)} ✓</b>`:esc(o)).join(' · ')}</span></span></div>`}).join('')}</div>`).join('');
+}
+function gBuat(){
+ const D=ls.get('kr_draft',{title:'',desc:'',q:[{t:'',o:['','','',''],c:0}]});
+ const draw=()=>{
+  $('gb').innerHTML=`<p class="note" style="margin-top:14px">Tulis soal minggu baru di sini. Setelah selesai, tekan "Salin untuk Claude" dan tempel di chat. Claude akan menambahkannya ke halaman ini supaya murid bisa mengerjakannya. Draf tersimpan otomatis di browser ini.</p>
+  <label class="f" for="dt">Judul latihan</label><input type="text" id="dt" value="${esc(D.title)}" placeholder="Latihan Minggu 2 · N4">
+  <label class="f" for="dd">Keterangan singkat</label><input type="text" id="dd" value="${esc(D.desc)}" placeholder="Kosakata keluarga dan bentuk ます">
+  ${D.q.map((q,i)=>`<div class="ed" data-i="${i}"><b>Soal ${i+1}</b><input type="text" class="qt" value="${esc(q.t)}" placeholder="Pertanyaan, misalnya: Cara baca: 家族" style="margin-top:6px">${q.o.map((o,j)=>`<div class="opt"><input type="radio" name="c${i}" value="${j}"${q.c===j?' checked':''} aria-label="Jawaban benar"><input type="text" class="oo" data-j="${j}" value="${esc(o)}" placeholder="Pilihan ${'ABCD'[j]}"></div>`).join('')}<div class="row" style="margin-top:6px"><span class="note">Bulatan = jawaban benar</span><button class="btn alt" data-del="${i}" style="min-height:36px;padding:4px 12px">Hapus soal</button></div></div>`).join('')}
+  <div class="row"><button class="btn alt" id="addq">+ Tambah soal</button><button class="btn" id="copy">Salin untuk Claude</button><button class="btn alt" id="reset">Kosongkan draf</button></div>`;
+  const sync=()=>{D.title=$('dt').value;D.desc=$('dd').value;document.querySelectorAll('.ed').forEach(el=>{const q=D.q[+el.dataset.i];q.t=el.querySelector('.qt').value;el.querySelectorAll('.oo').forEach(o=>q.o[+o.dataset.j]=o.value);const r=el.querySelector('input[type=radio]:checked');q.c=r?+r.value:0});ls.set('kr_draft',D)};
+  $('gb').oninput=sync;$('gb').onchange=sync;
+  $('addq').onclick=()=>{sync();D.q.push({t:'',o:['','','',''],c:0});ls.set('kr_draft',D);draw()};
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{sync();D.q.splice(+b.dataset.del,1);if(!D.q.length)D.q.push({t:'',o:['','','',''],c:0});ls.set('kr_draft',D);draw()});
+  $('reset').onclick=()=>ask('Kosongkan draf?','Semua soal di draf akan dihapus.','Kosongkan',()=>{ls.del('kr_draft');gBuat()});
+  $('copy').onclick=async()=>{sync();const qs=D.q.filter(q=>q.t.trim()&&q.o.every(o=>o.trim()));if(!qs.length){toast('Isi minimal 1 soal lengkap dengan 4 pilihan.');return}
+   const txt=`Tolong tambahkan latihan baru ke halaman Kelas Rad:\nJudul: ${D.title||'Latihan baru'}\nKeterangan: ${D.desc}\n`+qs.map((q,i)=>`${i+1}. ${q.t}\n`+q.o.map((o,j)=>`   ${'ABCD'[j]}. ${o}${j===q.c?'  (BENAR)':''}`).join('\n')).join('\n');
+   try{await navigator.clipboard.writeText(txt);toast(`${qs.length} soal tersalin. Tempel di chat dengan Claude.`)}catch(e){toast('Gagal menyalin. Coba lagi.')}};
+ };draw();
+}
+
+/* ================= ROUTE ================= */
+function route(){$('toast').hidden=true;
+ if(location.hash==='#guru'){$('toGuru').textContent='Ke halaman murid';$('toGuru').href='#';ssg.get()?guru():guruGate();return}
+ $('toGuru').textContent='Masuk sebagai guru';$('toGuru').href='#guru';
+ E=ls.get(ekey(),null);
+ if(E&&!E.en&&setOf(E.s)){E.rl=(E.rl||0)+1;if(E.out){const d=(Date.now()-E.out)/1000;E.lv.push([E.out,d]);E.out=null}saveE();exam()}
+ else{E=null;studentHome()}
+}
+addEventListener('hashchange',route);resendAll();
+route();
+}
+</script>
+</body>
+</html>
